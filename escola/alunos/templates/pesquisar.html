@@ -1,56 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pesquisar</title>
-</head>
-<body>
-    <h1>Pesquisar Alunos</h1>
-    <form method="GET">
-        <input type="text" name="nome" placeholder="Nome do Aluno">
-        <button type="submit">pesquisar</button>
-    </form>
+    {% load static %}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pesquisar Alunos</title>
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+  </head>
 
-    <table border="1px">
-        <thead>
-            <tr>
-                <td>ID</td>
-                <td>NOME</td>
-                <td>EMAIL</td>
-                <td>IDADE</td>
-                <td>CNH</td>
-            </tr>
-        </thead>
-    {%for aluno in alunos%}
+  <body>
+    <header class="topo">
+      <a href="{% url 'index/' %}" class="marca">Sistema Escolar</a>
+      <h1>Pesquisar Alunos</h1>
+    </header>
+
+    <main class="corpo">
+      <section class="conteudo">
+        <h2>Consulta de Alunos</h2>
+        <p>Pesquise os alunos cadastrados no sistema.</p>
+
+        <form method="GET" class="formulario">
+          <label for="nome">Nome do aluno:</label>
+          <input type="text" name="nome" id="nome" placeholder="Digite o nome do aluno..."/>
+          <button type="submit">Pesquisar</button>
+        </form>
+
+        <h2>Alunos cadastrados</h2>
+        <div class="rolagem">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>NOME</th>
+                <th>EMAIL</th>
+                <th>IDADE</th>
+                <th>CNH</th>
+                <th>AÇÕES</th>
+              </tr>
+            </thead>
+
             <tbody>
-                <tr>
-                    <td>{{aluno.id}}</td>
-                    <td>{{aluno.nome }} </td>
-                    <td>{{aluno.email}}</td>
-                    <td>{{aluno.idade}}</td>
-                    <td>{{aluno.cnh}}</td>
+              {% for aluno in alunos %}
 
-                    <td>
-                        <a href="{% url 'atualizarAluno' aluno.id %}">
-                            editar
-                        </a>
-                    </td>
-                    <td>
-                        <a href="{% url 'excluirAluno/' aluno.id %}">
-                            excluir
-                        </a>
-                    </td>
-                </tr>
+              <tr>
+                <td>{{ aluno.id }}</td>
+                <td>{{ aluno.nome }}</td>
+                <td>{{ aluno.email }}</td>
+                <td>{{ aluno.idade }}</td>
+                <td>{{ aluno.cnh }}</td>
+
+                <td>
+                  <a href="{% url 'atualizarAluno' aluno.id %}"> Editar </a>
+
+                  |
+
+                  <a href="{% url 'excluirAluno/' aluno.id %}"> Excluir </a>
+                </td>
+              </tr>
+
+              {% empty %}
+
+              <tr>
+                <td>Nenhum aluno encontrado!</td>
+              </tr>
+
+              {% endfor %}
             </tbody>
-        {%empty%}
-        <p>Não encontrado!</p>
-        {%endfor%}
-    </table>
-    <button type="submit">
-        <a href="{%url 'cadastrarAluno/'%}">
-            CADASTRAR
+          </table>
+        </div>
+
+        <h2>Novo cadastro</h2>
+
+        <p>Deseja adicionar um novo aluno ao sistema?</p>
+
+        <a class="botao-cadastrar" href="{% url 'cadastrarAluno/' %}">
+          + Cadastrar Aluno
         </a>
-    </button>
-</body>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Sistema Escolar - Gerenciamento de Alunos</p>
+    </footer>
+  </body>
 </html>

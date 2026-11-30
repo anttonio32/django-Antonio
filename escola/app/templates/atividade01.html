@@ -21,7 +21,158 @@
     </header>
     <div class="corpo">
       <main class="conteudo">
-        <p>Coloque aqui o conteúdo da atividade 01.</p>
+              <h2>HTML Introduction</h2>
+              <p>HTML significa HyperText Markup Language. É uma linguagem de marcação utilizada para estruturar páginas web.</p>
+
+              <div class="aviso">
+                  HTML é utilizado para criar a estrutura de sites, como textos, imagens, links e formulários.
+              </div>
+
+              <hr>
+
+              <h2>HTML Editors</h2>
+              <p>Os editores permitem escrever e organizar códigos HTML.</p>
+
+              <ul>
+                  <li>Visual Studio Code</li>
+                  <li>Notepad++</li>
+                  <li>Sublime Text</li>
+                  <li>Bloco de Notas</li>
+              </ul>
+
+              <hr>
+
+              <h2>HTML Basic</h2>
+              <p>Todo documento HTML possui uma estrutura básica:</p>
+
+              <pre><code>&lt;!DOCTYPE html&gt;
+  &lt;html&gt;
+  &lt;head&gt;
+      &lt;title&gt;Minha página&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+      &lt;h1&gt;Olá, mundo!&lt;/h1&gt;
+  &lt;/body&gt;
+  &lt;/html&gt;</code></pre>
+
+              <hr>
+
+              <h2>HTML Elements</h2>
+              <p>Elementos HTML são utilizados para criar os diferentes conteúdos de uma página.</p>
+
+              <pre><code>&lt;p&gt;Este é um parágrafo.&lt;/p&gt;
+  &lt;strong&gt;Texto em negrito.&lt;/strong&gt;
+  &lt;em&gt;Texto em itálico.&lt;/em&gt;</code></pre>
+
+              <p>Este é um parágrafo.</p>
+              <strong>Texto em negrito.</strong>
+              <br>
+              <em>Texto em itálico.</em>
+
+              <hr>
+
+              <h2>HTML Attributes</h2>
+              <p>Atributos fornecem informações adicionais aos elementos.</p>
+
+              <pre><code>&lt;a href="https://www.google.com"
+    target="_blank"&gt;
+    Acessar Google
+  &lt;/a&gt;</code></pre>
+
+              <p>
+                  <a href="https://www.google.com" target="_blank">
+                      Acessar Google
+                  </a>
+              </p>
+
+              <hr>
+
+              <h2>HTML Headings</h2>
+              <p>Os títulos são definidos pelas tags H1 até H6.</p>
+
+              <h1>Heading 1</h1>
+              <h2>Heading 2</h2>
+              <h3>Heading 3</h3>
+              <h4>Heading 4</h4>
+              <h5>Heading 5</h5>
+              <h6>Heading 6</h6>
+
+              <hr>
+
+              <h2>HTML Paragraphs</h2>
+              <p>A tag P é utilizada para criar parágrafos.</p>
+
+              <p>Este é o primeiro parágrafo.</p>
+              <p>Este é o segundo parágrafo.</p>
+
+              <p>
+                  Utilizando a tag BR podemos quebrar uma linha.<br>
+                  Esta é a segunda linha do texto.
+              </p>
+
+              <hr>
+
+              <h2>HTML Links</h2>
+              <p>A tag A cria links para outras páginas ou sites.</p>
+
+              <p>
+                  <a href="https://www.w3schools.com">
+                      Acessar W3Schools
+                  </a>
+              </p>
+
+              <p>
+                  <a href="#images">Ir para a seção de imagens</a>
+              </p>
+
+              <hr>
+
+              <h2 id="images">HTML Images</h2>
+              <p>A tag IMG permite inserir imagens na página.</p>
+
+              <pre><code>&lt;img src="imagem.jpg"
+      alt="Descrição da imagem"
+      width="300"&gt;</code></pre>
+
+              <img
+                  src="https://www.w3schools.com/html/img_girl.jpg"
+                  alt="Exemplo de imagem"
+                  width="300"
+              >
+
+              <hr>
+
+              <h2>HTML Classes</h2>
+              <p>O atributo CLASS permite identificar vários elementos com uma mesma classe.</p>
+
+              <pre><code>&lt;p class="destaque"&gt;
+      Primeiro texto
+  &lt;/p&gt;
+
+  &lt;p class="destaque"&gt;
+      Segundo texto
+  &lt;/p&gt;</code></pre>
+
+              <p class="aviso">Primeiro texto utilizando uma classe.</p>
+              <p class="aviso">Segundo texto utilizando a mesma classe.</p>
+
+              <hr>
+
+              <h2>HTML Id</h2>
+              <p>O atributo ID identifica um elemento específico da página.</p>
+
+              <pre><code>&lt;h3 id="titulo-especial"&gt;
+      Título identificado
+  &lt;/h3&gt;</code></pre>
+
+              <h3 id="titulo-especial">Título identificado pelo ID</h3>
+
+              <p>Também podemos utilizar o ID para criar links internos:</p>
+
+              <a href="#images">Voltar para imagens</a>
+
+          </div>
+      </main>
         <p><a href="{% url 'index/' %}">Voltar ao início</a></p>
       </main>
     </div>

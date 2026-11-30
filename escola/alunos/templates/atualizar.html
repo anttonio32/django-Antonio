@@ -1,23 +1,54 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/../static/styles/style.css">
-    <title>Atualizar</title>
+    <title>Atualizar Aluno</title>
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
 </head>
 <body>
-    <form method="POST" >
-        {% csrf_token %}
-        <label>Nome:</label><input type="text" name="nome" value="{{aluno.nome}}">
-        <label>Email:</label><input type="email" name="email" value="{{aluno.email}}">
-        <label>Idade:</label><input type="number" name="idade" value="{{aluno.idade}}">
-        <label>CNH:</label><input type="number" name="cnh" value="{{aluno.cnh}}">
-        <button type="submit">salvar</button>
-        <a href="{% url 'pesquisarAluno/'%}">
-            cancelar
-        </a>
-    </form>
+    <main class="pagina-crud">
+        <section class="painel-crud">
+            <header class="cabecalho-crud">
+                <h2>Atualizar Aluno</h2>
+                <p>Altere as informações do aluno cadastrado.</p>
+            </header>
+
+            <form method="POST" class="form-crud">
+                {% csrf_token %}
+
+                <div class="campo-crud">
+                    <label>Nome:</label>
+                    <input type="text" name="nome" value="{{aluno.nome}}">
+                </div>
+
+                <div class="campo-crud">
+                    <label>Email:</label>
+                    <input type="email" name="email" value="{{aluno.email}}">
+                </div>
+
+                <div class="campo-crud">
+                    <label>Idade:</label>
+                    <input type="number" name="idade" value="{{aluno.idade}}">
+                </div>
+
+                <div class="campo-crud">
+                    <label>CNH:</label>
+                    <input type="number" name="cnh" value="{{aluno.cnh}}">
+                </div>
+
+                <div class="acoes-crud">
+                    <button type="submit" class="btn-crud btn-principal">
+                        Salvar alterações
+                    </button>
+
+                    <a href="{% url 'pesquisarAluno/'%}" class="btn-crud btn-secundario">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </section>
+    </main>
 </body>
 </html>

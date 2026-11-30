@@ -19,12 +19,238 @@
       >
       <h1>Atividade 02</h1>
     </header>
-    <div class="corpo">
-      <main class="conteudo">
-        <p>Coloque aqui o conteúdo da atividade 02.</p>
-        <p><a href="{% url 'index/' %}">Voltar ao início</a></p>
-      </main>
-    </div>
+    <main class="corpo">
+        <div class="conteudo">
+
+            <!-- HTML INCLUDE -->
+            <h2>HTML Include</h2>
+
+            <p>
+                O conceito de include permite reutilizar conteúdos
+                de outros arquivos ou componentes em uma página.
+                HTML puro não possui uma tag universal de include.
+            </p>
+
+            <h3>Exemplo com iframe:</h3>
+
+            <pre><code>&lt;iframe src="pagina.html"
+        width="400"
+        height="200"&gt;
+&lt;/iframe&gt;</code></pre>
+
+            <iframe
+                srcdoc="<h2>Conteúdo incluído</h2><p>Esta página está dentro de um iframe.</p>"
+                width="100%"
+                height="150"
+                title="Exemplo de iframe">
+            </iframe>
+
+            <hr>
+
+            <!-- TABLES -->
+            <h2>HTML Tables</h2>
+
+            <p>
+                As tabelas organizam informações em linhas e colunas.
+                São criadas com as tags table, tr, th e td.
+            </p>
+
+            <h3>Exemplo:</h3>
+
+            <pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Nome&lt;/th&gt;
+        &lt;th&gt;Idade&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;João&lt;/td&gt;
+        &lt;td&gt;20&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+            <div class="rolagem">
+                <table>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Idade</th>
+                        <th>Cidade</th>
+                    </tr>
+                    <tr>
+                        <td>João</td>
+                        <td>20</td>
+                        <td>Itapetinga</td>
+                    </tr>
+                    <tr>
+                        <td>Maria</td>
+                        <td>22</td>
+                        <td>Vitória da Conquista</td>
+                    </tr>
+                    <tr>
+                        <td>Pedro</td>
+                        <td>19</td>
+                        <td>Itabuna</td>
+                    </tr>
+                </table>
+            </div>
+
+            <hr>
+
+            <!-- CLASSES E ID -->
+            <h2>HTML Classes e Id</h2>
+
+            <p>
+                Class permite identificar vários elementos.
+                Id identifica um elemento específico.
+            </p>
+
+            <h3>Exemplo de Class:</h3>
+
+            <pre><code>&lt;p class="destaque"&gt;Texto 1&lt;/p&gt;
+&lt;p class="destaque"&gt;Texto 2&lt;/p&gt;</code></pre>
+
+            <p class="aviso">Primeiro elemento com classe aviso.</p>
+            <p class="aviso">Segundo elemento com a mesma classe.</p>
+
+            <h3>Exemplo de Id:</h3>
+
+            <pre><code>&lt;h3 id="titulo"&gt;Meu título&lt;/h3&gt;</code></pre>
+
+            <h3 id="titulo">Meu título identificado por ID</h3>
+
+            <hr>
+
+            <!-- LAYOUTS -->
+            <h2>HTML Layouts</h2>
+
+            <p>
+                Layouts organizam as diferentes áreas de uma página,
+                como cabeçalho, menu, conteúdo e rodapé.
+            </p>
+
+            <h3>Exemplo de estrutura:</h3>
+
+            <pre><code>&lt;header&gt;Cabeçalho&lt;/header&gt;
+&lt;nav&gt;Menu&lt;/nav&gt;
+&lt;main&gt;Conteúdo principal&lt;/main&gt;
+&lt;footer&gt;Rodapé&lt;/footer&gt;</code></pre>
+
+            <h3>Resultado:</h3>
+
+            <div class="demo">
+                <div style="background: var(--tinta);">
+                    HEADER - Cabeçalho
+                </div>
+
+                <div style="margin-top: 8px; background: var(--ambar); color: var(--tinta);">
+                    NAV - Menu
+                </div>
+
+                <div style="margin-top: 8px; min-height: 100px;">
+                    MAIN - Conteúdo principal
+                </div>
+
+                <div style="margin-top: 8px; background: var(--tinta);">
+                    FOOTER - Rodapé
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- LISTS -->
+            <h2>HTML Lists</h2>
+
+            <p>
+                As listas organizam informações em tópicos
+                ou sequências numeradas.
+            </p>
+
+            <h3>Lista não ordenada (ul):</h3>
+
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+
+            <h3>Lista ordenada (ol):</h3>
+
+            <pre><code>&lt;ol&gt;
+    &lt;li&gt;Primeiro&lt;/li&gt;
+    &lt;li&gt;Segundo&lt;/li&gt;
+    &lt;li&gt;Terceiro&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+            <ol>
+                <li>Primeiro</li>
+                <li>Segundo</li>
+                <li>Terceiro</li>
+            </ol>
+
+            <h3>Lista de descrição (dl):</h3>
+
+            <pre><code>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;Linguagem de marcação&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+
+            <dl>
+                <dt><strong>HTML</strong></dt>
+                <dd>Linguagem de marcação para páginas web.</dd>
+
+                <dt><strong>CSS</strong></dt>
+                <dd>Linguagem utilizada para estilização.</dd>
+            </dl>
+
+            <hr>
+
+            <!-- BLOCK E INLINE -->
+            <h2>HTML Block e Inline</h2>
+
+            <p>
+                Elementos block ocupam normalmente toda a largura
+                disponível e começam em uma nova linha.
+            </p>
+
+            <p>
+                Elementos inline ocupam apenas o espaço necessário
+                e permanecem na mesma linha.
+            </p>
+
+            <h3>Exemplo de elementos Block:</h3>
+
+            <pre><code>&lt;div&gt;Primeiro bloco&lt;/div&gt;
+&lt;div&gt;Segundo bloco&lt;/div&gt;</code></pre>
+
+            <div class="demo">
+                <div>Primeiro bloco (div)</div>
+                <div>Segundo bloco (div)</div>
+            </div>
+
+            <h3>Exemplo de elementos Inline:</h3>
+
+            <pre><code>&lt;span&gt;Texto 1&lt;/span&gt;
+&lt;span&gt;Texto 2&lt;/span&gt;
+&lt;strong&gt;Texto 3&lt;/strong&gt;</code></pre>
+
+            <p>
+                <span style="background: #d9f0eb;">Texto 1 (span)</span>
+                <span style="background: #fce5b5;">Texto 2 (span)</span>
+                <strong>Texto 3 (strong)</strong>
+            </p>
+
+            <div class="aviso">
+                <strong>Importante:</strong>
+                div é um elemento block e span é um elemento inline.
+            </div>
+
+        </div>
+    </main>
     <footer class="rodape">
       <p>Atividades de desenvolvimento web · BSI</p>
     </footer>

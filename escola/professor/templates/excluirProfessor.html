@@ -1,17 +1,38 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>excluir</title>
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+    <title>Excluir Professor</title>
 </head>
 <body>
-    <h2>REALMENTE DEJESA EXCLUIR???</h2>
+    <main class="pagina-crud">
+        <section class="painel-crud painel-excluir">
+            <div class="icone-excluir">!</div>
 
-    <h4>{{prof.nome}}</h4>
-    <form method="post">
-        <button type="submit">excluir</button>
-        <button><a href="{%url 'pesquisarProf/'%}">cancelar</a></button>
-    </form>
+            <header class="cabecalho-crud">
+                <h2>Excluir Professor</h2>
+                <p>Deseja realmente excluir este professor?</p>
+            </header>
+
+            <div class="dados-excluir">
+                <strong>{{professor.nome}}</strong>
+            </div>
+
+            <form method="POST" class="acoes-crud">
+                {% csrf_token %}
+
+                <button type="submit" class="btn-crud btn-perigo">
+                    Confirmar exclusão
+                </button>
+
+                <a href="{%url 'pesquisarProfessor/'%}" class="btn-crud btn-secundario">
+                    Cancelar
+                </a>
+            </form>
+        </section>
+    </main>
 </body>
 </html>
