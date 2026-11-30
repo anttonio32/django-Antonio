@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/../static/styles/style.css">
     <title>Pesquisar</title>
 </head>
 <body>
@@ -13,14 +12,45 @@
         <button type="submit">pesquisar</button>
     </form>
 
-    <ul>
+    <table border="1px">
+        <thead>
+            <tr>
+                <td>ID</td>
+                <td>NOME</td>
+                <td>EMAIL</td>
+                <td>IDADE</td>
+                <td>CNH</td>
+            </tr>
+        </thead>
     {%for aluno in alunos%}
-        <li>
-            <span>{{aluno.nome }} {{ aluno.matricula}}</span>
-        </li>
+            <tbody>
+                <tr>
+                    <td>{{aluno.id}}</td>
+                    <td>{{aluno.nome }} </td>
+                    <td>{{aluno.email}}</td>
+                    <td>{{aluno.idade}}</td>
+                    <td>{{aluno.cnh}}</td>
+
+                    <td>
+                        <a href="{% url 'atualizarAluno' aluno.id %}">
+                            editar
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{% url 'excluirAluno/' aluno.id %}">
+                            excluir
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
         {%empty%}
         <p>Não encontrado!</p>
         {%endfor%}
-    </ul>
+    </table>
+    <button type="submit">
+        <a href="{%url 'cadastrarAluno/'%}">
+            CADASTRAR
+        </a>
+    </button>
 </body>
 </html>

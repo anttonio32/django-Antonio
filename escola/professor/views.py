@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect,get_object_or_404
 from .models import Professor
 
 # Create your views here.
@@ -23,3 +23,21 @@ def pesquisar(request):
         nome = request.GET.get('nome', '')
         professor = Professor.objects.filter(nome__icontains = nome)
         return render(request, 'pesquisarProf.html',{'professor': professor})
+
+def atualizar(request,id):
+    professor = get_object_or_404(Professor,id=id)
+    if request.method == 'POST': 
+        nome = request.POST.get('nome')
+        email = request.POST.get('email')
+        tel = request.POST.get('tel')
+
+        return redirect('pesquisarProf/')
+
+    return render(request,'atualizarProfessor.html',{'professor': professor})
+
+def excluir(request,id):
+    professor = get_object_or_404(Professor,id=id)
+    if request.method == 'POST':
+        professor.delete()
+        return redirect('pesquisarProf/')
+    return render(request, 'excluirProfessor.html',{'professor': professor})

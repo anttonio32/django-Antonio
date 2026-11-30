@@ -8,6 +8,7 @@ class Aluno(models.Model):
     email = models.EmailField()
     endereco = models.CharField(max_length=200)
     tel = models.CharField(max_length=11)
+    cnh = models.CharField(max_length=15)
 
     def __str__(self):
         return self.nome

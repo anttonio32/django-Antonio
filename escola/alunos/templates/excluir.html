@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir</title>
+</head>
+<body>
+    <h2>Deseja realmente excluir</h2>
+    <h3>{{aluno.nome}}</h3>
+    <form method="POST" >
+            {% csrf_token %}
+        <button type="submit">excluir</button>
+        <a href="{% url 'pesquisarAluno/'%}">
+            cancelar
+        </a>
+    </form>
+</body>
+</html>

@@ -13,14 +13,43 @@
         <button type="submit">pesquisar</button>
     </form>
 
-    <ul>
+    <table border="1px">
+        <thead>
+            <tr>
+                <td>ID</td>
+                <td>NOME</td>
+                <td>EMAIL</td>
+                <td>TELEFONE</td>
+            </tr>
+        </thead>
     {%for professor in professor%}
-        <li>
-            <span>{{professor.nome }} {{ professor.email}}</span>
-        </li>
+        <tbody>
+                <tr>
+                    <td>{{professor.id}}</td>
+                    <td>{{professor.nome }} </td>
+                    <td>{{professor.email}}</td>
+                    <td>{{professor.tel}}</td>
+
+                    <td>
+                        <a href="{% url 'atualizarProfessor/' professor.id %}">
+                            editar
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{% url 'excluirProfessor/' professor.id %}">
+                            excluir
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
         {%empty%}
         <p>Não encontrado!</p>
         {%endfor%}
-    </ul>
+    </table>
+    <button type="submit">
+        <a href="{%url 'cadastrarProfessor/'%}">
+            CADASTRAR
+        </a>
+    </button>
 </body>
 </html>

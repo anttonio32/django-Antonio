@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualizar</title>
+</head>
+<body>
+     <form method="POST" >
+        {% csrf_token %}
+        <label>Nome:</label><input type="text" name="nome" value="{{professor.nome}}">
+        <label>Email:</label><input type="email" name="email" value="{{professor.email}}">
+        <label>Telefone:</label><input type="text" name="tel" value="{{professor.tel}}">
+        <button type="submit">salvar</button>
+        <a href="{% url 'pesquisarProf/'%}">
+            cancelar
+        </a>
+    </form>
+</body>
+</html>
