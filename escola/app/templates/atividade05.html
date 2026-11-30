@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atividade 05 · Linguagens e frameworks · Minhas atividades</title>
+    <link rel="icon" href="/static/img/logo.png" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <a class="marca" href="{% url 'index/' %}"
+        ><img
+          src="/static/img/logo.png"
+          alt="Logo"
+          width="44"
+          height="44"
+        /><span>Minhas atividades</span></a
+      >
+      <h1>Atividade 05 · Linguagens e frameworks</h1>
+    </header>
+    <div class="corpo">
+      <main class="conteudo">
+        <p>
+          Tabela para comparar linguagens e frameworks de desenvolvimento web. A
+          curva de aprendizado é uma avaliação geral e varia de pessoa para
+          pessoa.
+        </p>
+        <div class="rolagem">
+          <table>
+            <thead>
+              <tr>
+                <th>Linguagem / tecnologia</th>
+                <th>Tipo</th>
+                <th>Lado</th>
+                <th>Framework principal</th>
+                <th>Curva de aprendizado</th>
+                <th>Uso comum</th>
+                <th>Bancos de dados comuns</th>
+                <th>Ponto marcante</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PHP</td>
+                <td>Linguagem</td>
+                <td>Back-end</td>
+                <td>Laravel</td>
+                <td>Moderada</td>
+                <td>Páginas dinâmicas, CMS, sistemas de gestão</td>
+                <td>MySQL, PostgreSQL</td>
+                <td>Hospedagem compartilhada barata e fácil de achar</td>
+              </tr>
+              <tr>
+                <td>Python</td>
+                <td>Linguagem</td>
+                <td>Back-end</td>
+                <td>Django, Flask</td>
+                <td>Baixa a moderada</td>
+                <td>Sistemas web, APIs, dados e IA</td>
+                <td>PostgreSQL, SQLite, MySQL</td>
+                <td>Sintaxe clara; Django já traz muita coisa pronta</td>
+              </tr>
+              <tr>
+                <td>JavaScript (Node.js)</td>
+                <td>Linguagem</td>
+                <td>Back-end</td>
+                <td>Express, NestJS</td>
+                <td>Moderada</td>
+                <td>APIs, tempo real</td>
+                <td>MongoDB, PostgreSQL</td>
+                <td>Mesma linguagem do front-end</td>
+              </tr>
+              <tr>
+                <td>JavaScript (React)</td>
+                <td>Biblioteca</td>
+                <td>Front-end</td>
+                <td>Next.js</td>
+                <td>Moderada a alta</td>
+                <td>Interfaces e aplicações de página única</td>
+                <td>Depende do back-end</td>
+                <td>Componentes e grande comunidade</td>
+              </tr>
+              <tr>
+                <td>JavaScript (Vue)</td>
+                <td>Framework</td>
+                <td>Front-end</td>
+                <td>Nuxt</td>
+                <td>Baixa a moderada</td>
+                <td>Interfaces e aplicações de página única</td>
+                <td>Depende do back-end</td>
+                <td>Mais simples de começar</td>
+              </tr>
+              <tr>
+                <td>TypeScript (Angular)</td>
+                <td>Framework</td>
+                <td>Front-end</td>
+                <td>Angular</td>
+                <td>Alta</td>
+                <td>Sistemas grandes, corporativos</td>
+                <td>Depende do back-end</td>
+                <td>Completo, com regras próprias de organização</td>
+              </tr>
+              <tr>
+                <td>Java</td>
+                <td>Linguagem</td>
+                <td>Back-end</td>
+                <td>Spring Boot</td>
+                <td>Alta</td>
+                <td>Sistemas corporativos e bancários</td>
+                <td>PostgreSQL, Oracle, MySQL</td>
+                <td>Tipagem forte, muito usado em empresas</td>
+              </tr>
+              <tr>
+                <td>C#</td>
+                <td>Linguagem</td>
+                <td>Back-end</td>
+                <td>ASP.NET Core</td>
+                <td>Moderada a alta</td>
+                <td>Sistemas corporativos, APIs</td>
+                <td>SQL Server, PostgreSQL</td>
+                <td>Bom suporte da Microsoft</td>
+              </tr>
+              <tr>
+                <td>Ruby</td>
+                <td>Linguagem</td>
+                <td>Back-end</td>
+                <td>Ruby on Rails</td>
+                <td>Baixa a moderada</td>
+                <td>Protótipos e produtos web</td>
+                <td>PostgreSQL, MySQL</td>
+                <td>Convenção sobre configuração: sobe um sistema rápido</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Semelhanças</h2>
+        <ul>
+          <li>
+            Quase todos os back-ends seguem a ideia de receber uma requisição
+            HTTP, processar e devolver uma resposta (HTML ou JSON).
+          </li>
+          <li>
+            Django, Laravel, Spring Boot, ASP.NET Core e Rails usam padrões
+            parecidos: rotas, controladores, modelos e acesso a banco por ORM.
+          </li>
+          <li>
+            React, Vue e Angular dividem a tela em componentes reutilizáveis.
+          </li>
+          <li>
+            Todos conversam com bancos relacionais, e vários com bancos não
+            relacionais.
+          </li>
+        </ul>
+
+        <h2>Diferenças</h2>
+        <ul>
+          <li>
+            <strong>Lado de execução:</strong> React, Vue e Angular rodam no
+            navegador; PHP, Python, Java, C# e Ruby rodam no servidor; Node.js
+            leva o JavaScript para o servidor.
+          </li>
+          <li>
+            <strong>Tipagem:</strong> Java, C# e TypeScript são tipados de forma
+            estática; PHP, Python, Ruby e JavaScript são dinâmicos.
+          </li>
+          <li>
+            <strong>Filosofia:</strong> Django, Rails e Angular trazem muita
+            coisa pronta e impõem estrutura; Flask, Express e React deixam mais
+            escolhas para quem programa.
+          </li>
+          <li>
+            <strong>Hospedagem:</strong> PHP roda em quase qualquer plano
+            compartilhado barato; Java, C# e Node pedem servidor próprio ou
+            nuvem.
+          </li>
+        </ul>
+      </main>
+    </div>
+    <footer class="rodape">
+      <p>Atividades de desenvolvimento web · BSI</p>
+    </footer>
+  </body>
+</html>

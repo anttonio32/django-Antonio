@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atividade 03 · Minhas atividades</title>
+    <link rel="icon" href="../static/img/logo.png" />
+    <link rel="stylesheet" href="../static/css/style.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <a class="marca" href="{% url 'index/' %}"
+        ><img
+          src="../static/img/logo.png"
+          alt="Logo"
+          width="44"
+          height="44"
+        /><span>Minhas atividades</span></a
+      >
+      <h1>Atividade 03</h1>
+    </header>
+    <div class="corpo">
+      <main class="conteudo">
+        <p>
+          Três páginas de exercícios. Cada uma tem exemplos para testar e o
+          código ao lado.
+        </p>
+        <div class="cartoes">
+          <a class="cartao" href="{% url 'forms/' %}"
+            ><h2>1 · Forms</h2>
+            <p>
+              Elementos de formulário em HTML, com base no tutorial de forms do
+              W3Schools.
+            </p></a
+          >
+          <a class="cartao" href="{% url 'grid/' %}"
+            ><h2>2 · Grid</h2>
+            <p>
+              Layouts em CSS Grid, com base no tutorial de grid do W3Schools.
+            </p></a
+          >
+          <a class="cartao" href="{% url 'flexbox/' %}"
+            ><h2>3 · Flexbox</h2>
+            <p>
+              Propriedades de container e de itens, com base no guia interativo
+              da TreinaWeb.
+            </p></a
+          >
+        </div>
+        <h2>Fontes de estudo</h2>
+        <ul>
+          <li>
+            <a
+              href="https://www.w3schools.com/html/html_forms.asp"
+              target="_blank"
+              rel="noopener"
+              >W3Schools · HTML Forms</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3schools.com/css/css_grid.asp"
+              target="_blank"
+              rel="noopener"
+              >W3Schools · CSS Grid</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.treinaweb.com.br/blog/css-flexbox-um-guia-interativo-parte-1-containers"
+              target="_blank"
+              rel="noopener"
+              >TreinaWeb · CSS Flexbox, guia interativo (containers)</a
+            >
+          </li>
+        </ul>
+      </main>
+    </div>
+    <footer class="rodape">
+      <p>Atividades de desenvolvimento web · BSI</p>
+    </footer>
+  </body>
+</html>

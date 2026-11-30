@@ -15,7 +15,7 @@ def cadastrar(request):
         aluno = Aluno(nome = nome,matricula = matricula,idade = idade,email=email,endereco=endereco,tel=tel,cnh=cnh)
         aluno.save()
 
-    return render(request, 'index.html')
+    return render(request, 'cadastrar.html')
 
 
 def listar(request):    

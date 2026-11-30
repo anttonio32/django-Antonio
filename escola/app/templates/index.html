@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minhas atividades · Minhas atividades</title>
+    <link rel="icon" href="static/img/logo.png" />
+    <link rel="stylesheet" href="static/css/style.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <a class="marca" href="{% url 'index/' %}"
+        ><img
+          src="static/img/logo.png"
+          alt="Logo"
+          width="44"
+          height="44"
+        /><span>Minhas atividades</span></a
+      >
+      <h1>Minhas atividades</h1>
+    </header>
+    <div class="corpo">
+      <main class="conteudo">
+        <p>
+          Reunião das atividades de desenvolvimento web. Escolha uma delas para
+          abrir.
+        </p>
+        <div class="cartoes">
+          <a class="cartao" href="{% url 'atividade01/' %}"
+            ><h2>Atividade 01</h2>
+            <p>Página inicial das primeiras práticas em HTML.</p></a
+          >
+          <a class="cartao" href="{% url 'atividade02/' %}"
+            ><h2>Atividade 02</h2>
+            <p>Segunda atividade da disciplina.</p></a
+          >
+          <a class="cartao" href="{% url 'atividade03/' %}"
+            ><h2>Atividade 03</h2>
+            <p>Exercícios de formulários, CSS Grid e Flexbox.</p></a
+          >
+          <a class="cartao" href="{% url 'atividade04/' %}"
+            ><h2>Atividade 04</h2>
+            <p>Tabela comparativa de serviços de hospedagem.</p></a
+          >
+          <a class="cartao" href="{% url 'atividade05/' %}"
+            ><h2>Atividade 05</h2>
+            <p>Comparativo de linguagens e frameworks web.</p></a
+          >
+          <a class="cartao" href="{% url 'pesquisarAluno/' %}"
+            ><h2>Aluno</h2>
+            <p>Informações sobre o aluno.</p></a
+          >
+          <a class="cartao" href="{% url 'pesquisarProfessor/' %}"
+            ><h2>Professor</h2>
+            <p>Informações sobre o professor.</p></a
+          >
+        </div>
+      </main>
+    </div>
+    <footer class="rodape">
+      <p>Atividades de desenvolvimento web · BSI</p>
+    </footer>
+  </body>
+</html>
