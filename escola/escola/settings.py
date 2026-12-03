@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'alunos',
     'professor',
     'app',
+    'livro',
 ]
 
 MIDDLEWARE = [
