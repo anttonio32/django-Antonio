@@ -4,15 +4,14 @@ from alunos.models import Aluno
 
 # Create your views here.
 def matricular(request):
-    alunos = Aluno.objects.all()
     if request.method == 'POST':
-        aluno_id = request.POST['aluno_id']
-        numero = request.POST['numero']
-        situacao = request.POST['situacao']
-
-        matricular = Matricular(numero=numero,situacao=situacao)
-        matricular.save()
+        Matricular.objects.create(
+            aluno_id=request.POST['aluno_id'],
+            numero=request.POST['numero'],
+            situacao=request.POST['situacao']
+        )
 
         return redirect('cadastrarMatricular/')
 
+    alunos = Aluno.objects.all()
     return render(request,'matricular/cadastrar.html',{'alunos': alunos})
