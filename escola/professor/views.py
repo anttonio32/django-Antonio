@@ -11,18 +11,18 @@ def cadastrar(request):
         professor = Professor(nome = nome,email=email,tel=tel)
         professor.save()
 
-    return render(request, 'professor.html')
+    return render(request, 'professor/professor.html')
 
 def listar(request):
     professor = Professor.objects.all()
 
-    return render(request,'listarProf.html',{'professor':professor})
+    return render(request,'professor/listarProf.html',{'professor':professor})
 
 def pesquisar(request): 
     if request.method == 'GET':
         nome = request.GET.get('nome', '')
         professor = Professor.objects.filter(nome__icontains = nome)
-        return render(request, 'pesquisarProf.html',{'professor': professor})
+        return render(request, 'professor/pesquisarProf.html',{'professor': professor})
 
 def atualizar(request,id):
     professor = get_object_or_404(Professor,id=id)
@@ -33,11 +33,11 @@ def atualizar(request,id):
 
         return redirect('pesquisarProf/')
 
-    return render(request,'atualizarProfessor.html',{'professor': professor})
+    return render(request,'professor/atualizarProfessor.html',{'professor': professor})
 
 def excluir(request,id):
     professor = get_object_or_404(Professor,id=id)
     if request.method == 'POST':
         professor.delete()
         return redirect('pesquisarProf/')
-    return render(request, 'excluirProfessor.html',{'professor': professor})
+    return render(request, 'professor/excluirProfessor.html',{'professor': professor})

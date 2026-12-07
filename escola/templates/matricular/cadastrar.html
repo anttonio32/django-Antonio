@@ -1,0 +1,46 @@
+{%extends 'base2.html'%}
+{%block titulo%}Cadastrar matricula{%endblock%}
+
+{%block main%}
+<section class="painel-crud">
+    {%block header%}
+        <h2>Cadastrar Matricula</h2>
+        <p>Preencha os campos para cadastrar uma nova Matricula.</p>
+    {%endblock%}
+
+    <form method="POST" class="form-crud">
+        {% csrf_token %}
+
+        <div class="campo-crud">
+        <label>Aluno:</label>
+        <select name="aluno_id" required class="painel-crud">
+            <option value="">Selecione um aluno</option>
+            {% for aluno in alunos %}
+                <option value="{{ aluno.id }}">
+                    {{ aluno.nome }}
+                </option>
+            {% endfor %}
+        </select>
+        </div>
+
+        <div class="campo-crud">
+            <label>Numero:</label>
+            <input type="number" name="numero" placeholder="Numero da matricula" required>
+        </div>
+        <div class="campo-crud">
+            <label>Situação:</label>
+            <select name="situacao" class="painel-crud">
+                <option value="Ativa">Ativa</option>
+                <option value="Trancada">Trancada</option>
+                <option value="Cancelada">Cancelada</option>
+        </select>
+        </div>
+
+        <div class="acoes-crud">
+            <button type="submit" class="btn-crud btn-principal">
+                Cadastrar matricula
+            </button>
+        </div>
+    </form>
+</section>
+{%endblock%}

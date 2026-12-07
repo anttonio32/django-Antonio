@@ -15,19 +15,19 @@ def cadastrar(request):
         aluno = Aluno(nome = nome,matricula = matricula,idade = idade,email=email,endereco=endereco,tel=tel,cnh=cnh)
         aluno.save()
 
-    return render(request, 'cadastrar.html')
+    return render(request, 'aluno/cadastrar.html')
 
 
 def listar(request):    
     aluno = Aluno.objects.all()
 
-    return render(request,'listar.html',{"alunos":aluno})
+    return render(request,'aluno/listar.html',{"alunos":aluno})
 
 def pesquisar(request):
     if request.method == 'GET':
         nome = request.GET.get('nome', '')
         alunos = Aluno.objects.filter(nome__icontains = nome)
-        return render(request,'pesquisar.html',{'alunos': alunos})
+        return render(request,'aluno/pesquisar.html',{'alunos': alunos})
 
 def atualizar(request,id):
     aluno = get_object_or_404(Aluno,id=id)
@@ -40,7 +40,7 @@ def atualizar(request,id):
 
         return redirect('pesquisarAluno/')
 
-    return render(request,'atualizar.html',{'aluno': aluno})
+    return render(request,'aluno/atualizar.html',{'aluno': aluno})
 
 
 def excluir(request,id):
@@ -49,4 +49,4 @@ def excluir(request,id):
         aluno.delete()
         return redirect('pesquisarAluno/')
 
-    return render(request,'excluir.html',{'aluno':aluno}) 
+    return render(request,'aluno/excluir.html',{'aluno':aluno}) 

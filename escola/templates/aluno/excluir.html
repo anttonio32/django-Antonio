@@ -1,0 +1,29 @@
+{%extends 'base.html'%}
+{%block titulo%}Excluir Aluno{%endblock%}
+
+
+{%block main%}
+{%block header%}
+<h2>Excluir Aluno</h2>
+<p>Deseja realmente excluir este aluno?</p>
+{%endblock%}
+<section class="painel-crud painel-excluir">
+    <div class="icone-excluir">!</div>
+
+    <div class="dados-excluir">
+        <strong>{{aluno.nome}}</strong>
+    </div>
+
+    <form method="POST" class="acoes-crud">
+        {% csrf_token %}
+
+        <button type="submit" class="btn-crud btn-perigo">
+            Confirmar exclusão
+        </button>
+
+        <a href="{% url 'pesquisarAluno/'%}" class="btn-crud btn-secundario">
+            Cancelar
+        </a>
+    </form>
+</section>
+{%endblock%}

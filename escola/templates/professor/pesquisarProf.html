@@ -1,0 +1,75 @@
+{%extends 'base.html'%}
+{%block titulo%}Pesquisar Professor{%endblock%}
+
+{%block header%}
+<header class="topo">
+    <a href="{% url 'index/' %}" class="marca">Sistema Escolar</a>
+    <h1>Pesquisar Professores</h1>
+</header>
+{%endblock%}
+
+{%block main%}
+<section class="conteudo">
+    <h2>Consulta de Professores</h2>
+    <p>Pesquise os professores cadastrados no sistema.</p>
+
+    <form method="GET" class="formulario">
+        <label for="nome">Nome do professor:</label>
+        <input
+            type="text"
+            name="nome"
+            id="nome"
+            placeholder="Digite o nome do professor"
+            value="{{ request.GET.nome }}"
+        >
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    <h2>Professores cadastrados</h2>
+
+    <div class="rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>NOME</th>
+                    <th>EMAIL</th>
+                    <th>TELEFONE</th>
+                    <th>AÇÕES</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for professor in professor %}
+                <tr>
+                    <td>{{ professor.id }}</td>
+                    <td>{{ professor.nome }}</td>
+                    <td>{{ professor.email }}</td>
+                    <td>{{ professor.tel }}</td>
+                    <td>
+                        <a href="{% url 'atualizarProfessor/' professor.id %}">
+                            Editar
+                        </a>
+                        |
+                        <a href="{% url 'excluirProfessor/' professor.id %}">
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">Nenhum professor encontrado!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Novo cadastro</h2>
+    <p>Deseja adicionar um professor ao sistema?</p>
+
+    <a class="botao-cadastrar" href="{% url 'cadastrarProfessor/'%}">
+        + Cadastrar Professor
+    </a>
+</section>
+{%endblock%}

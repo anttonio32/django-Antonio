@@ -1,0 +1,74 @@
+{% extends 'base.html'%}
+{%block titulo%}Pesquisar Aluno{%endblock%}
+
+{%block header%}
+  <header class="topo">
+    <a href="{% url 'index/' %}" class="marca">Sistema Escolar</a>
+    <h1>Pesquisar Alunos</h1>
+  </header>
+{%endblock%}
+
+{%block main%}
+      <section class="conteudo">
+        <h2>Consulta de Alunos</h2>
+        <p>Pesquise os alunos cadastrados no sistema.</p>
+
+        <form method="GET" class="formulario">
+          <label for="nome">Nome do aluno:</label>
+          <input type="text" name="nome" id="nome" placeholder="Digite o nome do aluno..."/>
+          <button type="submit">Pesquisar</button>
+        </form>
+
+        <h2>Alunos cadastrados</h2>
+        <div class="rolagem">
+          <table>
+            <thead>
+              <tr>
+                <th>MATRÍCULA</th>
+                <th>NOME</th>
+                <th>EMAIL</th>
+                <th>IDADE</th>
+                <th>CNH</th>
+                <th>AÇÕES</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for aluno in alunos %}
+
+              <tr>
+                <td>{{ aluno.matricula }}</td>
+                <td>{{ aluno.nome }}</td>
+                <td>{{ aluno.email }}</td>
+                <td>{{ aluno.idade }}</td>
+                <td>{{ aluno.cnh }}</td>
+
+                <td>
+                  <a href="{% url 'atualizarAluno' aluno.id %}"> Editar </a>
+
+                  |
+
+                  <a href="{% url 'excluirAluno/' aluno.id %}"> Excluir </a>
+                </td>
+              </tr>
+
+              {% empty %}
+
+              <tr>
+                <td>Nenhum aluno encontrado!</td>
+              </tr>
+
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Novo cadastro</h2>
+
+        <p>Deseja adicionar um novo aluno ao sistema?</p>
+
+        <a class="botao-cadastrar" href="{% url 'cadastrarAluno/' %}">
+          + Cadastrar Aluno
+        </a>
+      </section>
+{%endblock%}

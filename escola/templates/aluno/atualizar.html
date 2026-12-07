@@ -1,0 +1,45 @@
+{% extends 'base2.html' %}
+{%block titulo%}Atualizar Aluno{%endblock%}
+
+{%block main%}
+        
+{%block header%}
+    <h2>Atualizar Aluno</h2>
+    <p>Altere as informações do aluno cadastrado.</p>
+{%endblock%}
+
+    <form method="POST" class="form-crud">
+        {% csrf_token %}
+
+        <div class="campo-crud">
+            <label>Nome:</label>
+            <input type="text" name="nome" value="{{aluno.nome}}">
+        </div>
+
+        <div class="campo-crud">
+            <label>Email:</label>
+            <input type="email" name="email" value="{{aluno.email}}">
+        </div>
+
+        <div class="campo-crud">
+            <label>Idade:</label>
+            <input type="number" name="idade" value="{{aluno.idade}}">
+        </div>
+
+        <div class="campo-crud">
+            <label>CNH:</label>
+            <input type="number" name="cnh" value="{{aluno.cnh}}">
+        </div>
+
+        <div class="acoes-crud">
+            <button type="submit" class="btn-crud btn-principal">
+                Salvar alterações
+            </button>
+
+            <a href="{% url 'pesquisarAluno/'%}" class="btn-crud btn-secundario">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</section>
+{%endblock%}

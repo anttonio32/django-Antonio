@@ -5,8 +5,8 @@ from .models import Livro
 def pesquisar(request):
     if request.method == 'GET':
         titulo = request.GET.get('titulo','')
-        livro = Livro.objects.filter(nome__icontains = titulo)
-        return render(request,'pesquisarLivro.html',{'livro':livro})
+        livro = Livro.objects.filter(titulo__icontains = titulo)
+        return render(request,'livro/pesquisarLivro.html',{'livro':livro})
 
 def cadastrar(request):
     if request.method == 'POST':
@@ -17,7 +17,7 @@ def cadastrar(request):
         livro = Livro(titulo=titulo,autor=autor,pagina=pagina)
         livro.save()
 
-    return render(request,'cadastrarLivro.html')
+    return render(request,'livro/cadastrarLivro.html')
 
 def editar(request):
     livro = get_list_or_404(Livro,id=id)
@@ -27,11 +27,11 @@ def editar(request):
         pagina = request.POST.get('pagina')
 
         return redirect('pesquisarLivro/')
-    return render(request,'editarLivro.html',{'livro':livro})
+    return render(request,'livro/editarLivro.html',{'livro':livro})
 
 def excluir(request):
     livro = get_list_or_404(Livro,id=id)
     if request.method == 'POST':
         livro.delete()
         return redirect('pesquisarLivro/')
-    return render(request,'excluirLivro.html',{'livro':livro})
+    return render(request,'livro/excluirLivro.html',{'livro':livro})

@@ -1,0 +1,39 @@
+{%extends 'base2.html'%}
+{%block titulo%}Atualizar Professor{%endblock}
+{%block main%}
+<section class="painel-crud">
+    {%block header%}
+        <h2>Atualizar Professor</h2>
+        <p>Altere as informações do professor cadastrado.</p>
+    {%endblock%}
+
+    <form method="POST" class="form-crud">
+        {% csrf_token %}
+
+        <div class="campo-crud">
+            <label>Nome:</label>
+            <input type="text" name="nome" value="{{professor.nome}}">
+        </div>
+
+        <div class="campo-crud">
+            <label>Email:</label>
+            <input type="email" name="email" value="{{professor.email}}">
+        </div>
+
+        <div class="campo-crud">
+            <label>Telefone:</label>
+            <input type="text" name="tel" value="{{professor.tel}}">
+        </div>
+
+        <div class="acoes-crud">
+            <button type="submit" class="btn-crud btn-principal">
+                Salvar alterações
+            </button>
+
+            <a href="{% url 'pesquisarProfessor/'%}" class="btn-crud btn-secundario">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</section>
+{%endblock%}
