@@ -1,11 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>excluir</h1>
-</body>
-</html>
+{% extends 'base2.html' %}
+
+{% block titulo %}Excluir Livro{% endblock %}
+{% block link %}<a class="marca" href="{% url 'base2/' %}">{% endblock %}
+
+{% block titulo_pagina %}Excluir Livro{% endblock %}
+
+{% block main %}
+
+<section class="painel-crud painel-excluir">
+
+    <h2>Excluir Livro</h2>
+
+    <p>Deseja realmente excluir este livro?</p>
+
+    <div class="icone-excluir">!</div>
+
+    <div class="dados-excluir">
+
+        <strong>{{ livro.titulo }}</strong>
+
+        <p>Autor: {{ livro.autor }}</p>
+
+    </div>
+
+    <form method="POST" class="acoes-crud">
+
+        {% csrf_token %}
+
+        <button type="submit" class="btn-crud btn-perigo">
+            Confirmar exclusão
+        </button>
+
+        <a href="{% url 'pesquisarLivro/' %}" class="btn-crud btn-secundario">
+            Cancelar
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}

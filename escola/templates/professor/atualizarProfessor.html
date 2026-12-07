@@ -1,39 +1,65 @@
-{%extends 'base2.html'%}
-{%block titulo%}Atualizar Professor{%endblock}
-{%block main%}
+{% extends 'base2.html' %}
+
+{% block titulo %}Atualizar Professor{% endblock %}
+{% block link %}<a class="marca" href="{% url 'base2/' %}">{% endblock %}
+{% block titulo_pagina %}Atualizar Professor{% endblock %}
+
+{% block main %}
+
 <section class="painel-crud">
-    {%block header%}
-        <h2>Atualizar Professor</h2>
-        <p>Altere as informações do professor cadastrado.</p>
-    {%endblock%}
+
+    <h2>Atualizar Professor</h2>
+
+    <p>Altere as informações do professor cadastrado.</p>
 
     <form method="POST" class="form-crud">
+
         {% csrf_token %}
 
         <div class="campo-crud">
             <label>Nome:</label>
-            <input type="text" name="nome" value="{{professor.nome}}">
+            <input
+                type="text"
+                name="nome"
+                value="{{ professor.nome }}"
+                required
+            >
         </div>
 
         <div class="campo-crud">
             <label>Email:</label>
-            <input type="email" name="email" value="{{professor.email}}">
+            <input
+                type="email"
+                name="email"
+                value="{{ professor.email }}"
+                required
+            >
         </div>
 
         <div class="campo-crud">
             <label>Telefone:</label>
-            <input type="text" name="tel" value="{{professor.tel}}">
+            <input
+                type="text"
+                name="tel"
+                value="{{ professor.tel }}"
+                required
+            >
         </div>
 
         <div class="acoes-crud">
+
             <button type="submit" class="btn-crud btn-principal">
                 Salvar alterações
             </button>
 
-            <a href="{% url 'pesquisarProfessor/'%}" class="btn-crud btn-secundario">
+            <a href="{% url 'pesquisarProfessor/' %}" class="btn-crud btn-secundario">
                 Cancelar
             </a>
+
         </div>
+
     </form>
+
 </section>
-{%endblock%}
+
+{% endblock %}

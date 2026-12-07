@@ -6,19 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{%block titulo%}Minhas atividades · Minhas atividades{% endblock %}</title>
     <link rel="icon" href="{% static 'img/logo.png' %}" />
-    <link rel="stylesheet" href="{%static './styles/style.css'%}" />
+    <link rel="stylesheet" href="{%static 'styles/style.css'%}" />
   </head>
   <body>
     {%block header%}
     <header class="topo">
-      <a class="marca" href="{% url 'base' %}"
-        ><img
-          src="static/img/logo.png"
+      {%block link%}<a class="marca" href="{% url 'base' %}">{%endblock%}
+        <img
+          src="{%static 'img/logo.png'%}"
           alt="Logo"
           width="44"
           height="44"
-        /><span>Minhas atividades</span></a
-      >
+        /><span>Minhas atividades</span>
+        </a>
       <h1>Minhas atividades</h1>
     </header>
     {%endblock%}

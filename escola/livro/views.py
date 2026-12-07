@@ -12,9 +12,9 @@ def cadastrar(request):
     if request.method == 'POST':
         titulo = request.POST.get('titulo')
         autor = request.POST.get('autor')
-        pagina = request.POST.get('pagina')
+        paginas = request.POST.get('paginas')
     
-        livro = Livro(titulo=titulo,autor=autor,pagina=pagina)
+        livro = Livro(titulo=titulo,autor=autor,paginas=paginas)
         livro.save()
 
     return render(request,'livro/cadastrarLivro.html')

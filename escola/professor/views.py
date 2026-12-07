@@ -31,7 +31,7 @@ def atualizar(request,id):
         email = request.POST.get('email')
         tel = request.POST.get('tel')
 
-        return redirect('pesquisarProf/')
+        return redirect('pesquisarProfessor/')
 
     return render(request,'professor/atualizarProfessor.html',{'professor': professor})
 
@@ -39,5 +39,5 @@ def excluir(request,id):
     professor = get_object_or_404(Professor,id=id)
     if request.method == 'POST':
         professor.delete()
-        return redirect('pesquisarProf/')
+        return redirect('pesquisarProfessor/')
     return render(request, 'professor/excluirProfessor.html',{'professor': professor})

@@ -1,14 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pesquisar</title>
-</head>
-<body>
-    <h1>pesquisar</h1>
-    <a href="{%url 'editarLivro/'%}">editar</a>
-    <a href="{%url 'excluirLivro/'%}">excluir</a>
-    <a href="{%url 'cadastrarLivro/'%}">cadastrar</a>
-</body>
-</html>
+{% extends 'base2.html' %}
+
+{% block titulo %}Pesquisar Livros{% endblock %}
+
+{% block link %}<a class="marca" href="{% url 'base2/' %}">{% endblock %}
+
+{% block titulo_pagina %}
+<h1>Pesquisar Livros</h1>
+{% endblock %}
+
+{% block main %}
+
+<section class="conteudo">
+
+    <h2>Consulta de Livros</h2>
+
+    <p>Pesquise os livros cadastrados no sistema.</p>
+
+    <form method="GET" class="formulario">
+
+        <label for="titulo">Título do livro:</label>
+
+        <input
+            type="text"
+            name="titulo"
+            id="titulo"
+            placeholder="Digite o título do livro..."
+        >
+
+        <button type="submit">Pesquisar</button>
+
+    </form>
+
+    <h2>Livros cadastrados</h2>
+
+    <div class="rolagem">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>TÍTULO</th>
+                    <th>AUTOR</th>
+                    <th>PÁGINAS</th>
+                    <th>AÇÕES</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for liv in livro %}
+
+                <tr>
+                    <td>{{ liv.id }}</td>
+                    <td>{{ liv.titulo }}</td>
+                    <td>{{ liv.autor }}</td>
+                    <td>{{ liv.paginas }}</td>
+
+                    <td>
+                        <a href="{% url 'editarLivro/' liv.id %}">
+                            Editar
+                        </a>
+
+                        |
+
+                        <a href="{% url 'excluirLivro/' livro.id %}">
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5">Nenhum livro encontrado!</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h2>Novo cadastro</h2>
+
+    <p>Deseja adicionar um novo livro ao sistema?</p>
+
+    <a class="botao-cadastrar" href="{% url 'cadastrarLivro/' %}">
+        + Cadastrar Livro
+    </a>
+
+</section>
+
+{% endblock %}

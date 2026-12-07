@@ -4,7 +4,7 @@ from django.db import models
 class Livro(models.Model):
     titulo = models.CharField()
     autor = models.CharField()
-    paginas = models.CharField()
+    paginas = models.IntegerField()
 
     def __str__(self):
         return self.nome
