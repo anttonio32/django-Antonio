@@ -4,6 +4,6 @@ import livro.views as views
 urlpatterns = [
     path('pesquisarLivro/',views.pesquisar,name='pesquisarLivro/'),
     path('cadastrarLivro/',views.cadastrar,name='cadastrarLivro/'),
-    path('editarLivro/',views.editar,name='editarLivro/'),
-    path('excluirLivro',views.excluir,name='excluirLivro/'),
+    path('editarLivro/<int:id>/',views.editar,name='editarLivro/'),
+    path('excluirLivro/<int:id>/',views.excluir,name='excluirLivro/'),
 ]

@@ -1,7 +1,11 @@
 {% extends 'base2.html' %}
 
 {% block titulo %}Cadastrar Matrícula{% endblock %}
-{%block link%}<a class="marca" href="{% url 'base2/' %}">{%endblock%}
+
+{% block link %}
+<a class="marca" href="{% url 'base2/' %}">
+{% endblock %}
+
 {% block titulo_pagina %}Cadastrar Matrícula{% endblock %}
 
 {% block main %}
@@ -11,51 +15,53 @@
     <h2>Cadastrar Matrícula</h2>
     <p>Preencha os campos para cadastrar uma nova matrícula.</p>
 
-    <form method="POST" class="formulario">
+    <form method="POST" class="form-crud">
         {% csrf_token %}
 
-        <div class="duplo">
+        <div class="campo-crud">
+            <label for="aluno_id">Aluno:</label>
 
-            <div>
-                <label for="aluno_id">Aluno:</label>
+            <select name="aluno_id" id="aluno_id" required>
+                <option value="">Selecione um aluno</option>
 
-                <select name="aluno_id" id="aluno_id" required>
-                    <option value="">Selecione um aluno</option>
+                {% for aluno in alunos %}
+                    <option value="{{ aluno.id }}">
+                        {{ aluno.nome }}
+                    </option>
+                {% endfor %}
 
-                    {% for aluno in alunos %}
-                        <option value="{{ aluno.id }}">
-                            {{ aluno.nome }}
-                        </option>
-                    {% endfor %}
-
-                </select>
-            </div>
-
-            <div>
-                <label for="numero">Número:</label>
-
-                <input
-                    type="number"
-                    name="numero"
-                    id="numero"
-                    placeholder="Número da matrícula"
-                    required
-                >
-            </div>
-
-            <div>
-                <label for="situacao">Situação:</label>
-
-                <select name="situacao" id="situacao">
-                    <option value="Ativa">Ativa</option>
-                    <option value="Trancada">Trancada</option>
-                    <option value="Cancelada">Cancelada</option>
-                </select>
-            </div>
-
+            </select>
         </div>
 
-        <button type="submit">Cadastrar matrícula</button>
+        <div class="campo-crud">
+            <label for="numero">Número:</label>
+
+            <input
+                type="number"
+                name="numero"
+                id="numero"
+                placeholder="Número da matrícula"
+                required
+            >
+        </div>
+
+        <div class="campo-crud">
+            <label for="situacao">Situação:</label>
+
+            <select name="situacao" id="situacao">
+                <option value="Ativa">Ativa</option>
+                <option value="Trancada">Trancada</option>
+                <option value="Cancelada">Cancelada</option>
+            </select>
+        </div>
+
+        <div class="acoes-crud">
+
+            <button type="submit" class="btn-crud btn-principal">
+                Cadastrar matrícula
+            </button>
+
+        </div>
 
     </form>
 

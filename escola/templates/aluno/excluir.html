@@ -1,17 +1,16 @@
-{%extends 'base.html'%}
-{%block titulo%}Excluir Aluno{%endblock%}
+{% extends 'base2.html' %}
 
+{% block titulo %}Excluir Aluno{% endblock %}
+{% block link %}<a class="marca" href="{% url 'base2/' %}">{% endblock %}
+{% block main %}
 
-{%block main%}
-{%block header%}
-<h2>Excluir Aluno</h2>
-<p>Deseja realmente excluir este aluno?</p>
-{%endblock%}
-<section class="painel-crud painel-excluir">
-    <div class="icone-excluir">!</div>
+<section class="conteudo">
+
+    <h2>Excluir Aluno</h2>
+    <p>Deseja realmente excluir este aluno?</p>
 
     <div class="dados-excluir">
-        <strong>{{aluno.nome}}</strong>
+        <strong>{{ aluno.nome }}</strong>
     </div>
 
     <form method="POST" class="acoes-crud">
@@ -21,9 +20,12 @@
             Confirmar exclusão
         </button>
 
-        <a href="{% url 'pesquisarAluno/'%}" class="btn-crud btn-secundario">
+        <a href="{% url 'pesquisarAluno/' %}" class="btn-crud btn-secundario">
             Cancelar
         </a>
+
     </form>
+
 </section>
-{%endblock%}
+
+{% endblock %}

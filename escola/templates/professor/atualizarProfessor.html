@@ -1,19 +1,21 @@
 {% extends 'base2.html' %}
 
 {% block titulo %}Atualizar Professor{% endblock %}
-{% block link %}<a class="marca" href="{% url 'base2/' %}">{% endblock %}
+
+{% block link %}
+<a class="marca" href="{% url 'base2/' %}">
+{% endblock %}
+
 {% block titulo_pagina %}Atualizar Professor{% endblock %}
 
 {% block main %}
 
-<section class="painel-crud">
+<section class="conteudo">
 
     <h2>Atualizar Professor</h2>
-
     <p>Altere as informações do professor cadastrado.</p>
 
     <form method="POST" class="form-crud">
-
         {% csrf_token %}
 
         <div class="campo-crud">

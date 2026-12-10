@@ -2,20 +2,20 @@
 
 {% block titulo %}Atualizar Livro{% endblock %}
 
-{% block link %}<a class="marca" href="{% url 'base2/' %}">{% endblock %}
+{% block link %}
+<a class="marca" href="{% url 'base2/' %}">
+{% endblock %}
 
 {% block titulo_pagina %}Editar Livro{% endblock %}
 
 {% block main %}
 
-<section class="painel-crud">
+<section class="conteudo">
 
     <h2>Atualizar Livro</h2>
-
     <p>Altere as informações do livro cadastrado.</p>
 
     <form method="POST" class="form-crud">
-
         {% csrf_token %}
 
         <div class="campo-crud">

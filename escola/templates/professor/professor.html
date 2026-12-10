@@ -1,18 +1,21 @@
 {% extends 'base2.html' %}
 
 {% block titulo %}Cadastrar Professor{% endblock %}
-{% block link %}<a class="marca" href="{% url 'base2/' %}">{% endblock %}
+
+{% block link %}
+<a class="marca" href="{% url 'base2/' %}">
+{% endblock %}
+
 {% block titulo_pagina %}Cadastrar Professor{% endblock %}
+
 {% block main %}
 
-<section class="painel-crud">
+<section class="conteudo">
 
     <h2>Cadastro de Professor</h2>
-
     <p>Preencha os campos abaixo para cadastrar um novo professor.</p>
 
     <form method="POST" class="form-crud">
-
         {% csrf_token %}
 
         <div class="campo-crud">
@@ -52,7 +55,7 @@
             </button>
 
             <a href="{% url 'pesquisarProfessor/' %}" class="btn-crud btn-secundario">
-                Pesquisar professores
+                Cancelar
             </a>
 
         </div>

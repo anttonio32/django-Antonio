@@ -49,16 +49,16 @@
 
             <tbody>
 
-                {% for liv in livro %}
+                {% for livro in livros %}
 
                 <tr>
-                    <td>{{ liv.id }}</td>
-                    <td>{{ liv.titulo }}</td>
-                    <td>{{ liv.autor }}</td>
-                    <td>{{ liv.paginas }}</td>
+                    <td>{{ livro.id }}</td>
+                    <td>{{ livro.titulo }}</td>
+                    <td>{{ livro.autor }}</td>
+                    <td>{{ livro.paginas }}</td>
 
                     <td>
-                        <a href="{% url 'editarLivro/' liv.id %}">
+                        <a href="{% url 'editarLivro/' livro.id %}">
                             Editar
                         </a>
 
