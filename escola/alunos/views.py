@@ -1,3 +1,4 @@
+from django.http import request
 from django.shortcuts import render,get_object_or_404,redirect
 from .models import Aluno
 
@@ -5,14 +6,13 @@ from .models import Aluno
 def cadastrar(request):
     if request.method == 'POST': 
         nome = request.POST['nome']
-        matricula = request.POST['matricula']
         idade = request.POST['idade']
         email = request.POST['email']
         endereco = request.POST['endereco']
         tel = request.POST['tel']
         cnh = request.POST['cnh']
 
-        aluno = Aluno(nome = nome,matricula = matricula,idade = idade,email=email,endereco=endereco,tel=tel,cnh=cnh)
+        aluno = Aluno(nome = nome,idade = idade,email=email,endereco=endereco,tel=tel,cnh=cnh)
         aluno.save()
 
     return render(request, 'aluno/cadastrar.html')
@@ -36,6 +36,8 @@ def atualizar(request,id):
         aluno.email = request.POST.get('email')
         aluno.idade = request.POST.get('idade')
         aluno.cnh = request.POST.get('cnh')
+        aluno.endereco = request.POST.get('endereco')
+        aluno.tel = request.POST.get('tel')
         aluno.save()
 
         return redirect('pesquisarAluno/')

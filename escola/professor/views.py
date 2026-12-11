@@ -27,9 +27,10 @@ def pesquisar(request):
 def atualizar(request,id):
     professor = get_object_or_404(Professor,id=id)
     if request.method == 'POST': 
-        nome = request.POST.get('nome')
-        email = request.POST.get('email')
-        tel = request.POST.get('tel')
+        professor.nome = request.POST.get('nome')
+        professor.email = request.POST.get('email')
+        professor.tel = request.POST.get('tel')
+        professor.save()
 
         return redirect('pesquisarProfessor/')
 

@@ -24,10 +24,11 @@
           <table>
             <thead>
               <tr>
-                <th>MATRÍCULA</th>
                 <th>NOME</th>
                 <th>EMAIL</th>
                 <th>IDADE</th>
+                <th>ENDEREÇO</th>
+                <th>TELEFONE</th>
                 <th>CNH</th>
                 <th>AÇÕES</th>
               </tr>
@@ -37,11 +38,14 @@
               {% for aluno in alunos %}
 
               <tr>
-                <td>{{ aluno.matricula }}</td>
                 <td>{{ aluno.nome }}</td>
                 <td>{{ aluno.email }}</td>
                 <td>{{ aluno.idade }}</td>
+                <td>{{ aluno.endereco }}</td>
+                <td>{{ aluno.tel }}</td>
                 <td>{{ aluno.cnh }}</td>
+                
+
 
                 <td>
                   <a href="{% url 'atualizarAluno' aluno.id %}"> Editar </a>
