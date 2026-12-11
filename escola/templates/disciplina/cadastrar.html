@@ -1,0 +1,86 @@
+{% extends 'base2.html' %}
+
+{% block titulo %}Cadastrar Disciplina{% endblock %}
+
+{% block link %}
+<a class="marca" href="{% url 'base2/' %}">
+{% endblock %}
+
+{% block titulo_pagina %}Cadastrar Disciplina{% endblock %}
+
+{% block main %}
+
+<section class="conteudo">
+
+    <h2>Cadastrar Disciplina</h2>
+    <p>Preencha os campos para cadastrar uma nova disciplina.</p>
+
+    <form method="POST" class="form-crud">
+        {% csrf_token %}
+
+        <div class="campo-crud">
+            <label for="matricula_numero">Numero de matricula:</label>
+
+            <select name="matricula_numero" id="matricula_numero" required>
+                <option value="">Selecione um numero de matricula</option>
+
+                {% for matricula in matriculas %}
+                    <option value="{{ matricula.id }}">
+                        {{ matricula.numero }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="campo-crud">
+            <label for="nome">Nome:</label>
+
+            <input
+                type="text"
+                name="nome"
+                id="nome"
+                placeholder="Nome da disciplina"
+                required
+            >
+        </div>
+
+        <div class="campo-crud">
+            <label for="cargaHoraria">Carga Horária:</label>
+
+            <input
+                type="number"
+                name="cargaHoraria"
+                id="cargaHoraria"
+                placeholder="Carga horária da disciplina"
+                required
+            >
+        </div>
+
+        <div class="campo-crud">
+            <label for="numerodeAulas">Numero de aulas:</label>
+
+            <input
+                type="number"
+                name="numerodeaulas"
+                id="numerodeaulas"
+                placeholder="Numero de aulas da disciplina"
+                required
+            >
+        </div>
+
+        <div class="acoes-crud">
+
+            <button type="submit" class="btn-crud btn-principal">
+                Cadastrar disciplina
+            </button>
+            <a href="{% url 'pesquisarDisciplina/' %}" class="btn-crud btn-secundario">
+                Cancelar
+            </a>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

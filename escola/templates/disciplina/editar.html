@@ -1,0 +1,81 @@
+{% extends 'base2.html' %}
+
+{% block titulo %}Atualizar Disciplina{% endblock %}
+
+{% block link %}
+<a class="marca" href="{% url 'base2/' %}">
+{% endblock %}
+
+{% block titulo_pagina %}Editar Disciplina{% endblock %}
+
+{% block main %}
+
+<section class="conteudo">
+
+    <h2>Atualizar Disciplina</h2>
+    <p>Altere as informações da disciplina cadastrada.</p>
+
+    <form method="POST" class="form-crud">
+        {% csrf_token %}
+
+        <div class="campo-crud">
+            <label>Numero da matricula:</label>
+            <select name="matricula" id="matricula" required>
+
+                {% for matricula in matriculas %}
+                    <option value="{{ matricula.id }}"
+                        {% if matricula.id == disciplina.matricula.id %}selected{% endif %}>
+                        {{ matricula.numero }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="campo-crud">
+            <label>Nome:</label>
+            <input
+                type="text"
+                name="nome"
+                value="{{ disciplina.nome }}"
+                required
+            >
+        </div>
+
+        <div class="campo-crud">
+            <label>Carga Horária:</label>
+            <input
+                type="number"
+                name="cargaHoraria"
+                value="{{ disciplina.cargaHoraria }}"
+                required
+            >
+        </div>
+
+        <div class="campo-crud">
+            <label>Numero de aulas:</label>
+            <input
+                type="number"
+                name="numerodeaulas"
+                value="{{ disciplina.numerodeaulas }}"
+                required
+            >
+        </div>
+
+        <div class="acoes-crud">
+
+            <button type="submit" class="btn-crud btn-principal">
+                Salvar alterações
+            </button>
+
+            <a href="{% url 'pesquisarDisciplina/' %}" class="btn-crud btn-secundario">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

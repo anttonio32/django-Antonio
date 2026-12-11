@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'app',
     'livro',
     'matricular',
+    'disciplina',
 ]
 
 MIDDLEWARE = [
