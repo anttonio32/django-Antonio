@@ -5,23 +5,25 @@ from matricular.models import Matricular
 # Create your views here.
 def cadastrar(request):
     if request.method == 'POST':
+        matricula = get_object_or_404(Matricular, id=request.POST['matricula_numero'])
+
         Disciplina.objects.create(
-            matricula_numero=request.POST['matricula_numero'],
+            matricula=matricula,
             nome=request.POST['nome'],
             cargaHoraria=request.POST['cargaHoraria'],
-            numerodeaulas=request.POST['numerodeaulas']
+            numeroDeAulas=request.POST['numerodeaulas']
         )
 
         return redirect('cadastrarDisciplina/')
 
     matriculas = Matricular.objects.all()
-    return render(request,'disciplina/cadastrar.html', {'matriculas': matriculas})
+    return render(request, 'disciplina/cadastrar.html', {'matriculas': matriculas})
 
 def pesquisar(request):
     if request.method == 'GET':
-            nome = request.GET.get('nome','')
-            disciplinas = Disciplina.objects.filter(nome__icontains = nome)
-            return render(request,'disciplina/pesquisar.html',{'disciplinas':disciplinas})
+        nome = request.GET.get('nome','')
+        disciplinas = Disciplina.objects.filter(nome__icontains = nome)
+        return render(request,'disciplina/pesquisar.html',{'disciplinas':disciplinas})
 
 def editar(request, id):
     disciplina = get_object_or_404(Disciplina, id=id)
@@ -30,24 +32,24 @@ def editar(request, id):
         matricula_numero = request.POST.get('matricula_numero')
         disciplina.nome = request.POST.get('nome')
         disciplina.cargaHoraria = request.POST.get('cargaHoraria')
-        disciplina.numerodeaulas = request.POST.get('numerodeaulas')
+        disciplina.numeroDeAulas = request.POST.get('numerodeaulas')
 
         matricula = get_object_or_404(Matricular, id=matricula_numero)
 
         disciplina.matricula = matricula
         disciplina.save()
 
-        return redirect('pesquisarMatricula/')
+        return redirect('pesquisarDisciplina/')
 
-    alunos = Aluno.objects.all()
+    matriculas = Matricular.objects.all()
 
-    return render(request, 'matricular/editarMatricular.html', {'matricula': matricula , 'alunos': alunos})
+    return render(request, 'disciplina/editar.html', {'disciplina': disciplina , 'matriculas': matriculas})
 
 def excluir(request, id):
-    matricula = get_object_or_404(Matricular, id=id)
+    disciplina = get_object_or_404(Disciplina, id=id)
 
     if request.method == 'POST':
-        matricula.delete()
-        return redirect('pesquisarMatricula/')
+        disciplina.delete()
+        return redirect('pesquisarDisciplina/')
 
-    return render(request, 'matricular/excluirMatricular.html', {'matricula': matricula})
+    return render(request, 'disciplina/excluir.html', {'disciplina': disciplina})

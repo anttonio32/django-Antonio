@@ -42,6 +42,7 @@
                     <th>ID</th>
                     <th>NOME</th>
                     <th>CARGA HORÁRIA</th>
+                    <th>NUMERO DE AULAS</th>
                     <th>AÇÕES</th>
                 </tr>
             </thead>
@@ -54,6 +55,7 @@
                     <td>{{ disciplina.id }}</td>
                     <td>{{ disciplina.nome }}</td>
                     <td>{{ disciplina.cargaHoraria }}</td>
+                    <td>{{ disciplina.numeroDeAulas }}</td>
 
                     <td>
                         <a href="{% url 'editarDisciplina/' disciplina.id %}">

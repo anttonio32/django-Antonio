@@ -18,9 +18,9 @@ def matricular(request):
 
 def pesquisar(request):
     if request.method == 'GET':
-            numero = request.GET.get('numero','')
-            matriculas = Matricular.objects.filter(numero__icontains = numero)
-            return render(request,'matricular/pesquisarMatricular.html',{'matriculas':matriculas})
+        numero = request.GET.get('numero','')
+        matriculas = Matricular.objects.filter(numero__icontains = numero)
+        return render(request,'matricular/pesquisarMatricular.html',{'matriculas':matriculas})
 
 def editar(request, id):
     matricula = get_object_or_404(Matricular, id=id)

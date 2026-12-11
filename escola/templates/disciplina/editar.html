@@ -20,7 +20,7 @@
 
         <div class="campo-crud">
             <label>Numero da matricula:</label>
-            <select name="matricula" id="matricula" required>
+            <select name="matricula_numero" id="matricula_numero" required>
 
                 {% for matricula in matriculas %}
                     <option value="{{ matricula.id }}"
@@ -57,7 +57,7 @@
             <input
                 type="number"
                 name="numerodeaulas"
-                value="{{ disciplina.numerodeaulas }}"
+                value="{{ disciplina.numeroDeAulas }}"
                 required
             >
         </div>

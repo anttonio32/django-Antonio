@@ -11,5 +11,6 @@ urlpatterns = [
     path('',include('professor.urls')),
     path('',include('livro.urls')),
     path('',include('matricular.urls')),
+    path('',include('disciplina.urls')),
     path('admin/', admin.site.urls),
 ]
