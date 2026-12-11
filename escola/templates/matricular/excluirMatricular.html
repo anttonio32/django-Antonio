@@ -1,0 +1,41 @@
+{% extends 'base2.html' %}
+
+{% block titulo %}Excluir Matricula{% endblock %}
+
+{% block link %}
+<a class="marca" href="{% url 'base2/' %}">
+{% endblock %}
+
+{% block titulo_pagina %}Excluir Matricula{% endblock %}
+
+{% block main %}
+
+<section class="conteudo">
+
+    <h2>Excluir Matricula</h2>
+    <p>Deseja realmente excluir esta matricula?</p>
+
+    <div class="dados-excluir">
+
+        <strong>{{ matricula.aluno }}</strong>
+        <p>Numero: {{ matricula.numero }}</p>
+        <p>Situacao: {{ matricula.situacao }}</p>
+
+    </div>
+
+    <form method="POST" class="acoes-crud">
+        {% csrf_token %}
+
+        <button type="submit" class="btn-crud btn-perigo">
+            Confirmar exclusão
+        </button>
+
+        <a href="{% url 'pesquisarMatricula/' %}" class="btn-crud btn-secundario">
+            Cancelar
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}

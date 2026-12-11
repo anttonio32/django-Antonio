@@ -1,0 +1,99 @@
+{% extends 'base2.html' %}
+
+{% block titulo %}Pesquisar Matriculas{% endblock %}
+
+{% block link %}<a class="marca" href="{% url 'base2/' %}">{% endblock %}
+
+{% block titulo_pagina %}
+<h1>Pesquisar Matriculas</h1>
+{% endblock %}
+
+{% block main %}
+
+<section class="conteudo">
+
+    <h2>Consulta de Matriculas</h2>
+
+    <p>Pesquise as matriculas cadastradas no sistema.</p>
+
+    <form method="GET" class="formulario">
+
+        <label for="numero">Numero da Matricula:</label>
+
+        <input
+            type="text"
+            name="numero"
+            id="numero"
+            placeholder="Digite o numero da matricula ..."
+        >
+
+        <button type="submit">Pesquisar</button>
+
+    </form>
+
+    <h2>Matriculas cadastradas</h2>
+
+    <div class="rolagem">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>ALUNO</th>
+                    <th>NUMERO</th>
+                    <th>DATA</th>
+                    <th>SITUACAO</th>
+                    <th>AÇÕES</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for matricula in matriculas %}
+
+                <tr>
+                    <td>{{ matricula.id }}</td>
+                    <td>{{ matricula.aluno }}</td>
+                    <td>{{ matricula.numero }}</td>
+                    <td>{{ matricula.data }}</td>
+                    <td>{{ matricula.situacao }}</td>
+
+                    <td>
+                        <a href="{% url 'editarMatricula/' matricula.id %}">
+                            Editar
+                        </a>
+
+                        |
+
+                        <a href="{% url 'excluirMatricula/' matricula.id %}">
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5">Nenhuma matricula encontrada!</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h2>Novo cadastro</h2>
+
+    <p>Deseja adicionar uma nova matricula ao sistema?</p>
+
+    <a class="botao-cadastrar" href="{% url 'cadastrarMatricula/' %}">
+        Cadastrar Matricula
+    </a>
+
+</section>
+
+{% endblock %}

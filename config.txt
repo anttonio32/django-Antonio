@@ -19,3 +19,6 @@ trazer e aplicar as alterações do repositório
 git pull 
 git pull origin main
 
+ambiente virtual
+python3 -m venv venv 
+source venv/bin/activate
